@@ -1,0 +1,21 @@
+name: Combined CI + Automation
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  run-python:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Print message
+      run: echo "CI Workflow Started Successfully!"
+
+    - name: Run Python Script
+      run: python3 script.py
